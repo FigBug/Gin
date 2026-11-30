@@ -1,0 +1,436 @@
+{
+    "spdxVersion": "SPDX-2.3",
+    "dataLicense": "CC0-1.0",
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "name": "Gin-sbom",
+    "documentNamespace": "https://github.com/FigBug/Gin/sbom/2026-11-30",
+    "creationInfo": {
+        "created": "2026-11-30T00:00:00Z",
+        "creators": [
+            "Person: Roland Rabien (FigBug)",
+            "Tool: hand-audited"
+        ],
+        "comment": "Hand-maintained from a full source audit (Nov 2026). Update when a vendored component is added, removed or upgraded. NOASSERTION entries need licence/provenance confirmation."
+    },
+    "packages": [
+        {
+            "name": "Gin",
+            "SPDXID": "SPDXRef-Package-Gin",
+            "versionInfo": "commit HEAD",
+            "downloadLocation": "git+https://github.com/FigBug/Gin.git",
+            "filesAnalyzed": false,
+            "licenseConcluded": "BSD-3-Clause",
+            "licenseDeclared": "BSD-3-Clause",
+            "copyrightText": "Copyright Roland Rabien",
+            "supplier": "Person: Roland Rabien (FigBug)",
+            "comment": "All other code is first-party BSD-3-Clause, including gin_3d, gin_controllers, gin_gui, gin_location, gin_metadata (own EXIF/IPTC/XMP parsers), gin_remote and the image format readers. gin_gui/gin_openstreetmaps fetches map tiles whose DATA is ODbL-licensed at runtime; no third-party code involved. Demo example media assets have no stated provenance."
+        },
+        {
+            "name": "muParser (Ingo Berg)",
+            "SPDXID": "SPDXRef-Package-Gin-1",
+            "versionInfo": "2.2.5",
+            "downloadLocation": "https://beltoforion.de/en/muparser/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/3rdparty/muParser."
+        },
+        {
+            "name": "bsdiff/bspatch (C. Percival, M. Endsley)",
+            "SPDXID": "SPDXRef-Package-Gin-2",
+            "versionInfo": "unknown",
+            "downloadLocation": "https://github.com/mendsley/bsdiff",
+            "filesAnalyzed": false,
+            "licenseConcluded": "BSD-2-Clause",
+            "licenseDeclared": "BSD-2-Clause",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/3rdparty/bsdiff."
+        },
+        {
+            "name": "AHEasing (Auerhaus Development)",
+            "SPDXID": "SPDXRef-Package-Gin-3",
+            "versionInfo": "unknown",
+            "downloadLocation": "https://github.com/warrenm/AHEasing",
+            "filesAnalyzed": false,
+            "licenseConcluded": "WTFPL",
+            "licenseDeclared": "WTFPL",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/utilities/gin_easing.h. Templatized adaptation."
+        },
+        {
+            "name": "Catenary curve (A. Pflugshaupt)",
+            "SPDXID": "SPDXRef-Package-Gin-4",
+            "versionInfo": "2021",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/geometry/gin_catenary.h."
+        },
+        {
+            "name": "Cubic spline (Devin Lane)",
+            "SPDXID": "SPDXRef-Package-Gin-5",
+            "versionInfo": "unknown",
+            "downloadLocation": "https://shiftedbits.org/2011/01/30/cubic-spline-interpolation/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/utilities/gin_spline.*. Credited in header; no licence stated upstream."
+        },
+        {
+            "name": "Least-squares quadratic regression (A. Etchells)",
+            "SPDXID": "SPDXRef-Package-Gin-6",
+            "versionInfo": "2010",
+            "downloadLocation": "https://www.codeproject.com/Articles/63170/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/utilities/gin_leastsquaresregression.h. CodeProject origin; default CPOL terms unverified."
+        },
+        {
+            "name": "Perlin noise reference implementation (K. Perlin)",
+            "SPDXID": "SPDXRef-Package-Gin-7",
+            "versionInfo": "unknown",
+            "downloadLocation": "https://mrl.cs.nyu.edu/~perlin/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin/utilities/gin_util.h. Classic reference implementation, commonly treated as public domain."
+        },
+        {
+            "name": "libsamplerate / Secret Rabbit Code (E. de Castro Lopo)",
+            "SPDXID": "SPDXRef-Package-Gin-8",
+            "versionInfo": "~0.2.x",
+            "downloadLocation": "https://github.com/libsndfile/libsamplerate",
+            "filesAnalyzed": false,
+            "licenseConcluded": "BSD-2-Clause",
+            "licenseDeclared": "BSD-2-Clause",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/3rdparty/SecretRabbitCode."
+        },
+        {
+            "name": "AudioFilter (SVF/biquad/Butterworth)",
+            "SPDXID": "SPDXRef-Package-Gin-9",
+            "versionInfo": "unknown",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/3rdparty/AudioFilter. Partly inspired by Vinnie Falco DSPFilters."
+        },
+        {
+            "name": "dRowAudio scope/waveform components (D. Rowland)",
+            "SPDXID": "SPDXRef-Package-Gin-10",
+            "versionInfo": "2004-2013",
+            "downloadLocation": "https://github.com/drowaudio/drowaudio",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/components/gin_triggeredscope.*, gin_waveformcomponent.cpp."
+        },
+        {
+            "name": "MGA/LOSER DSP plugins (Michael Gruhn)",
+            "SPDXID": "SPDXRef-Package-Gin-11",
+            "versionInfo": "2006-2012",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": false,
+            "licenseConcluded": "ISC",
+            "licenseDeclared": "ISC",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/dsp/gin_dither.h, gin_exciter.h, gin_transientshaper.h, gin_kicksynth.h, gin_maximizer.h, gin_simpleverb.h, gin_stereoenhancer.h, gin_stereoprocessor.h. gin_softclipper.h in the same family is WTFPL."
+        },
+        {
+            "name": "AirWindows distortion (Chris Johnson)",
+            "SPDXID": "SPDXRef-Package-Gin-12",
+            "versionInfo": "2018",
+            "downloadLocation": "https://github.com/airwindows/airwindows",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/dsp/gin_distortion.h."
+        },
+        {
+            "name": "Fast math approximations (Mike Jarmy)",
+            "SPDXID": "SPDXRef-Package-Gin-13",
+            "versionInfo": "2023",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/dsp/gin_fastmath.h."
+        },
+        {
+            "name": "Dattorro plate reverb (Mike Jarmy)",
+            "SPDXID": "SPDXRef-Package-Gin-14",
+            "versionInfo": "2023",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/dsp/gin_platereverb.h."
+        },
+        {
+            "name": "Pink noise generator (Thomas Merchant)",
+            "SPDXID": "SPDXRef-Package-Gin-15",
+            "versionInfo": "2020",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_dsp/dsp/gin_noise.h."
+        },
+        {
+            "name": "AVIR image resizer (Aleksey Vaneev)",
+            "SPDXID": "SPDXRef-Package-Gin-16",
+            "versionInfo": "3.0 / lancir 3.0.10",
+            "downloadLocation": "https://github.com/avaneev/avir",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_graphics/3rdparty/avir. LICENSE vendored."
+        },
+        {
+            "name": "Stack Blur algorithm (Mario Klingemann / AGG lineage)",
+            "SPDXID": "SPDXRef-Package-Gin-17",
+            "versionInfo": "unknown",
+            "downloadLocation": "http://incubator.quasimondo.com/processing/fast_blur_deluxe.php",
+            "filesAnalyzed": false,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_graphics/images/gin_imageeffects_stackblur.cpp. Algorithm credit only; C++ base via benjamin9999/AGG agg_blur."
+        },
+        {
+            "name": "Mbed TLS",
+            "SPDXID": "SPDXRef-Package-Gin-18",
+            "versionInfo": "3.6.6 (LTS)",
+            "downloadLocation": "https://www.trustedfirmware.org/projects/mbed-tls/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "Apache-2.0 OR GPL-2.0-or-later",
+            "licenseDeclared": "Apache-2.0 OR GPL-2.0-or-later",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_network/3rdparty/mbedtls. Dual licensed; consumers may elect Apache-2.0. LICENSE vendored."
+        },
+        {
+            "name": "easywsclient (Dhiru Baird)",
+            "SPDXID": "SPDXRef-Package-Gin-19",
+            "versionInfo": "unknown",
+            "downloadLocation": "https://github.com/dhbaird/easywsclient",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_network/network/gin_websocket.*. Heavily refactored into gin::Websocket."
+        },
+        {
+            "name": "MIPP - MyIntrinsics++",
+            "SPDXID": "SPDXRef-Package-Gin-20",
+            "versionInfo": "2017 era",
+            "downloadLocation": "https://github.com/aff3ct/MIPP",
+            "filesAnalyzed": false,
+            "licenseConcluded": "MIT",
+            "licenseDeclared": "MIT",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_simd/mipp. LICENSE vendored."
+        },
+        {
+            "name": "sse/neon/avx/avx512 mathfun (J. Pommier, G. Garberoglio, A. Cassagne)",
+            "SPDXID": "SPDXRef-Package-Gin-21",
+            "versionInfo": "various",
+            "downloadLocation": "http://gruntthepeon.free.fr/ssemath/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "Zlib",
+            "licenseDeclared": "Zlib",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_simd/mipp/math/*_mathfun.h."
+        },
+        {
+            "name": "NanoSVG (Mikko Mononen)",
+            "SPDXID": "SPDXRef-Package-Gin-22",
+            "versionInfo": "2013-2014",
+            "downloadLocation": "https://github.com/memononen/nanosvg",
+            "filesAnalyzed": false,
+            "licenseConcluded": "Zlib",
+            "licenseDeclared": "Zlib",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_svg/3rdparty/nanosvg. Parser lineage includes AGG 2.4 (M. Shemanarev) and canvg arc code, credited in headers."
+        },
+        {
+            "name": "libwebp + libsharpyuv (Google)",
+            "SPDXID": "SPDXRef-Package-Gin-23",
+            "versionInfo": "~1.6.0 (sharpyuv 0.4.2)",
+            "downloadLocation": "https://chromium.googlesource.com/webm/libwebp",
+            "filesAnalyzed": false,
+            "licenseConcluded": "BSD-3-Clause",
+            "licenseDeclared": "BSD-3-Clause",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_webp/3rdparty/webp. COPYING/PATENTS/AUTHORS files not vendored - restore alongside the sources."
+        },
+        {
+            "name": "Barlow Regular font (J. Tribby)",
+            "SPDXID": "SPDXRef-Package-Gin-24",
+            "versionInfo": "1.408",
+            "downloadLocation": "https://github.com/jpt/barlow",
+            "filesAnalyzed": false,
+            "licenseConcluded": "OFL-1.1",
+            "licenseDeclared": "OFL-1.1",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_plugin/resources/Barlow-Regular.ttf. OFL licence file not vendored."
+        },
+        {
+            "name": "JUCE-derived standalone plugin scaffolding",
+            "SPDXID": "SPDXRef-Package-Gin-25",
+            "versionInfo": "unknown",
+            "downloadLocation": "https://juce.com/",
+            "filesAnalyzed": false,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "copyrightText": "NOASSERTION",
+            "comment": "Path: modules/gin_standaloneplugin/standaloneplugin. Derivative of juce_StandaloneFilterWindow / StandalonePluginHolder / AudioProcessorPlayer with upstream headers stripped; the module declares BSD, upstream JUCE is AGPL-3.0-or-later or commercial. Resolve the licence statement."
+        }
+    ],
+    "relationships": [
+        {
+            "spdxElementId": "SPDXRef-DOCUMENT",
+            "relationshipType": "DESCRIBES",
+            "relatedSpdxElement": "SPDXRef-Package-Gin"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-1"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-2"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-3"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-4"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-5"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-6"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-7"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-8"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-9"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-10"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-11"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-12"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-13"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-14"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-15"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-16"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-17"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-18"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-19"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-20"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-21"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-22"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-23"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-24"
+        },
+        {
+            "spdxElementId": "SPDXRef-Package-Gin",
+            "relationshipType": "CONTAINS",
+            "relatedSpdxElement": "SPDXRef-Package-Gin-25"
+        }
+    ]
+}
