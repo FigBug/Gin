@@ -295,10 +295,10 @@
             "versionInfo": "unknown",
             "downloadLocation": "https://juce.com/",
             "filesAnalyzed": false,
-            "licenseConcluded": "NOASSERTION",
-            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "AGPL-3.0-or-later",
+            "licenseDeclared": "AGPL-3.0-or-later",
             "copyrightText": "NOASSERTION",
-            "comment": "Path: modules/gin_standaloneplugin/standaloneplugin. Derivative of juce_StandaloneFilterWindow / StandalonePluginHolder / AudioProcessorPlayer with upstream headers stripped; the module declares BSD, upstream JUCE is AGPL-3.0-or-later or commercial. Resolve the licence statement."
+            "comment": "Path: modules/gin_standaloneplugin/standaloneplugin. Adapted from juce_StandaloneFilterWindow / StandalonePluginHolder / AudioProcessorPlayer. JUCE notices restored in file headers; alternatively usable under a commercial JUCE licence. The module declaration states that the Gin BSD licence does not apply to this module."
         }
     ],
     "relationships": [

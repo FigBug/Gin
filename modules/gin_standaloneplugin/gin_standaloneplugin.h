@@ -21,7 +21,7 @@
   name:                 Standalone Plugin
   description:          Standalone Plugin
   website:              www.rabiensoftware.com
-  license:              BSD
+  license:              JUCE AGPLv3/Commercial (contains JUCE-derived code)
   minimumCppStandard:   20
 
   dependencies:         juce_core juce_gui_basics juce_graphics juce_data_structures juce_audio_processors juce_audio_devices juce_audio_utils gin_plugin
