@@ -108,6 +108,7 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a301fa10430376ef3e6514426384abe8c" id="r_a301fa10430376ef3e6514426384abe8c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a301fa10430376ef3e6514426384abe8c">Parameter</a> (<a class="el" href="classProcessor.html">Processor</a> &amp;, juce::String <a class="el" href="#a1571028fd5d3168846eda018188cc0d6">uid</a>, juce::String <a class="el" href="#af3f67d57880c012b966413174dff2e75">name</a>, juce::String <a class="el" href="#a529d110ee3b33716b9ab8e6cd7ff2676">shortName</a>, juce::String <a class="el" href="#a922af3f31de45cf8fc8e91f4d65b3c4d">label</a>, float minValue, float maxValue, float intervalValue, float <a class="el" href="#ac93066e3c3535f0075d344e501923f7c">defaultValue</a>, float skewFactor=1.0f, <a class="el" href="#a917c9410ac24520d49d322a5ec8ba19b">ConversionFunction</a> <a class="el" href="#aec8da4e81f800c8e35e40a6700474c10">conversionFunction</a>=nullptr)</td></tr>
 <tr class="memitem:a1ee237a2f792b8c0a30b7b1dfebd4c1a" id="r_a1ee237a2f792b8c0a30b7b1dfebd4c1a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ee237a2f792b8c0a30b7b1dfebd4c1a">Parameter</a> (<a class="el" href="classProcessor.html">Processor</a> &amp;, juce::String <a class="el" href="#a1571028fd5d3168846eda018188cc0d6">uid</a>, juce::String <a class="el" href="#af3f67d57880c012b966413174dff2e75">name</a>, juce::String <a class="el" href="#a529d110ee3b33716b9ab8e6cd7ff2676">shortName</a>, juce::String <a class="el" href="#a922af3f31de45cf8fc8e91f4d65b3c4d">label</a>, juce::NormalisableRange&lt; float &gt; <a class="el" href="#a6afd3eca5d3726a6ecb7ab2343392e95">range</a>, float <a class="el" href="#ac93066e3c3535f0075d344e501923f7c">defaultValue</a>, <a class="el" href="#a917c9410ac24520d49d322a5ec8ba19b">ConversionFunction</a> <a class="el" href="#aec8da4e81f800c8e35e40a6700474c10">conversionFunction</a>=nullptr)</td></tr>
+<tr class="memitem:a705dba8d0073308dd26a53ef5d486729" id="r_a705dba8d0073308dd26a53ef5d486729"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a705dba8d0073308dd26a53ef5d486729">~Parameter</a> () override</td></tr>
 <tr class="memitem:a1cc5a8decbb78d9ebcbb25e5a03433f9" id="r_a1cc5a8decbb78d9ebcbb25e5a03433f9"><td class="memItemLeft" align="right" valign="top">juce::String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cc5a8decbb78d9ebcbb25e5a03433f9">getUid</a> () const</td></tr>
 <tr class="memitem:ad521876299da1e44dfb839ebb13040c3" id="r_ad521876299da1e44dfb839ebb13040c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad521876299da1e44dfb839ebb13040c3">setInternal</a> (bool i)</td></tr>
 <tr class="memitem:a6ad2166ca7478d664f399855cf993cdd" id="r_a6ad2166ca7478d664f399855cf993cdd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ad2166ca7478d664f399855cf993cdd">isInternal</a> () const</td></tr>
@@ -183,6 +184,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:a8296a6e53d729655e66f2cce22dc7924"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called asynchronously when an update is triggered.  <br /></td></tr>
 <tr class="memitem:a8d5e385c39a92ffcede0ce5476451e16" id="r_a8d5e385c39a92ffcede0ce5476451e16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d5e385c39a92ffcede0ce5476451e16">timerCallback</a> () override</td></tr>
 <tr class="memitem:a5ddd8918e54589b570925d7530fd2943" id="r_a5ddd8918e54589b570925d7530fd2943"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ddd8918e54589b570925d7530fd2943">changed</a> ()</td></tr>
+<tr class="inherit_header pro_methods_classRealtimeAsyncUpdater"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_classRealtimeAsyncUpdater')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Protected Member Functions inherited from <a class="el" href="classRealtimeAsyncUpdater.html">RealtimeAsyncUpdater</a></td></tr>
+<tr class="memitem:afd36eb4e89a41d43ed8570fd21a950a6 inherit pro_methods_classRealtimeAsyncUpdater" id="r_afd36eb4e89a41d43ed8570fd21a950a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRealtimeAsyncUpdater.html#afd36eb4e89a41d43ed8570fd21a950a6">unregisterAsyncUpdater</a> () noexcept</td></tr>
+<tr class="memdesc:afd36eb4e89a41d43ed8570fd21a950a6 inherit pro_methods_classRealtimeAsyncUpdater"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes this object from the shared updater so <a class="el" href="classRealtimeAsyncUpdater.html#a86dee41bf003fdbf125d0b3683acbaf0" title="Called asynchronously when an update is triggered.">handleAsyncUpdate()</a> can no longer be called on it.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -243,7 +247,7 @@ Protected Attributes</h2></td></tr>
 <div class="line"><span class="comment">// In UI</span></div>
 <div class="line">String displayText = gain-&gt;getUserValueText(); <span class="comment">// &quot;0.0 dB&quot;</span></div>
 <div class="ttc" id="aclassParameter_html_a301fa10430376ef3e6514426384abe8c"><div class="ttname"><a href="#a301fa10430376ef3e6514426384abe8c">Parameter::Parameter</a></div><div class="ttdeci">Parameter(Processor &amp;, juce::String uid, juce::String name, juce::String shortName, juce::String label, float minValue, float maxValue, float intervalValue, float defaultValue, float skewFactor=1.0f, ConversionFunction conversionFunction=nullptr)</div></div>
-<div class="ttc" id="aclassParameter_html_aff54b112e093cf966a1bec5bf5a934dd"><div class="ttname"><a href="#aff54b112e093cf966a1bec5bf5a934dd">Parameter::processor</a></div><div class="ttdeci">Processor &amp; processor</div><div class="ttdef"><b>Definition</b> gin_parameter.h:189</div></div>
+<div class="ttc" id="aclassParameter_html_aff54b112e093cf966a1bec5bf5a934dd"><div class="ttname"><a href="#aff54b112e093cf966a1bec5bf5a934dd">Parameter::processor</a></div><div class="ttdeci">Processor &amp; processor</div><div class="ttdef"><b>Definition</b> gin_parameter.h:191</div></div>
 </div><!-- fragment --><dl class="section see"><dt>See also</dt><dd><a class="el" href="classProcessor.html" title="Advanced audio processor base class with parameter management and preset system.">Processor</a>, <a class="el" href="classModMatrix.html" title="Modulation matrix system for routing multiple modulation sources to parameters.">ModMatrix</a>, <a class="el" href="classSmoothedParameter.html" title="A silky smooth parameter.">SmoothedParameter</a> </dd></dl>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a8fcb9478cf19509ef836db884323e5a5" name="a8fcb9478cf19509ef836db884323e5a5"></a>
@@ -398,6 +402,31 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="reference">References <a class="el" href="#aec8da4e81f800c8e35e40a6700474c10">conversionFunction</a>, <a class="el" href="#ac93066e3c3535f0075d344e501923f7c">defaultValue</a>, <a class="el" href="#a922af3f31de45cf8fc8e91f4d65b3c4d">label</a>, <a class="el" href="#af3f67d57880c012b966413174dff2e75">name</a>, <a class="el" href="#a6afd3eca5d3726a6ecb7ab2343392e95">range</a>, <a class="el" href="#a529d110ee3b33716b9ab8e6cd7ff2676">shortName</a>, and <a class="el" href="#a1571028fd5d3168846eda018188cc0d6">uid</a>.</p>
+
+</div>
+</div>
+<a id="a705dba8d0073308dd26a53ef5d486729" name="a705dba8d0073308dd26a53ef5d486729"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a705dba8d0073308dd26a53ef5d486729">&#9670;&#160;</a></span>~Parameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Parameter::~Parameter </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

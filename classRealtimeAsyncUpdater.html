@@ -73,6 +73,7 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
 <a href="classRealtimeAsyncUpdater-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">RealtimeAsyncUpdater Class Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span><div class="ingroups"><a class="el" href="group__gin.html">gin</a> &raquo; <a class="el" href="group__gin-utilities.html">utilities</a></div></div></div>
 </div><!--header-->
@@ -104,6 +105,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acd6cd91c301fd331bc4c48ec009adc5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if an update is currently pending.  <br /></td></tr>
 <tr class="memitem:a86dee41bf003fdbf125d0b3683acbaf0" id="r_a86dee41bf003fdbf125d0b3683acbaf0"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0">handleAsyncUpdate</a> ()=0</td></tr>
 <tr class="memdesc:a86dee41bf003fdbf125d0b3683acbaf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called asynchronously when an update is triggered.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:afd36eb4e89a41d43ed8570fd21a950a6" id="r_afd36eb4e89a41d43ed8570fd21a950a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd36eb4e89a41d43ed8570fd21a950a6">unregisterAsyncUpdater</a> () noexcept</td></tr>
+<tr class="memdesc:afd36eb4e89a41d43ed8570fd21a950a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes this object from the shared updater so <a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0" title="Called asynchronously when an update is triggered.">handleAsyncUpdate()</a> can no longer be called on it.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An asynchronous update dispatcher that bypasses the message queue. </p>
@@ -127,8 +133,6 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Creates a <a class="el" href="classRealtimeAsyncUpdater.html" title="An asynchronous update dispatcher that bypasses the message queue.">RealtimeAsyncUpdater</a>. </p>
-
-<p class="reference">Referenced by <a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0">handleAsyncUpdate()</a>.</p>
 
 </div>
 </div>
@@ -293,9 +297,41 @@ Public Member Functions</h2></td></tr>
 
 <p>Implemented in <a class="el" href="classParameter.html#a8296a6e53d729655e66f2cce22dc7924">Parameter</a>.</p>
 
-<p class="reference">References <a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0">handleAsyncUpdate()</a>, and <a class="el" href="#a8cba7dff87861e17966355aeb266514f">RealtimeAsyncUpdater()</a>.</p>
+<p class="reference">References <a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0">handleAsyncUpdate()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0">handleAsyncUpdate()</a>.</p>
+
+</div>
+</div>
+<a id="afd36eb4e89a41d43ed8570fd21a950a6" name="afd36eb4e89a41d43ed8570fd21a950a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd36eb4e89a41d43ed8570fd21a950a6">&#9670;&#160;</a></span>unregisterAsyncUpdater()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void RealtimeAsyncUpdater::unregisterAsyncUpdater </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes this object from the shared updater so <a class="el" href="#a86dee41bf003fdbf125d0b3683acbaf0" title="Called asynchronously when an update is triggered.">handleAsyncUpdate()</a> can no longer be called on it. </p>
+<p>The base class destructor calls this, but by then the derived part of the object has already been destroyed and its vtable reset. If the host destroys the owning object on a thread other than the message thread, a pending update can race into a pure virtual call. Derived classes should call this as the first statement of their own destructor, while their vtable is still intact. Safe to call more than once. </p>
+
+<p class="reference">References <a class="el" href="#afd36eb4e89a41d43ed8570fd21a950a6">unregisterAsyncUpdater()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="#afd36eb4e89a41d43ed8570fd21a950a6">unregisterAsyncUpdater()</a>.</p>
 
 </div>
 </div>
