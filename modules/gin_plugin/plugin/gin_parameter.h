@@ -79,6 +79,8 @@ public:
                juce::NormalisableRange<float> range, float defaultValue,
                ConversionFunction conversionFunction = nullptr);
 
+    ~Parameter() override;
+
     juce::String getUid() const         { return uid;       }
     void setInternal (bool i)           { internal = i;     }
     bool isInternal() const             { return internal;  }

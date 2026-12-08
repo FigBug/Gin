@@ -94,11 +94,23 @@ private:
 RealtimeAsyncUpdater::RealtimeAsyncUpdater()
 {
     impl->registerUpdater (this);
+    registered.store (true, std::memory_order_release);
 }
 
 RealtimeAsyncUpdater::~RealtimeAsyncUpdater()
 {
+    unregisterAsyncUpdater();
+}
+
+void RealtimeAsyncUpdater::unregisterAsyncUpdater() noexcept
+{
+    if (! registered.exchange (false, std::memory_order_acq_rel))
+        return;
+
+    // Takes the same lock fireCallbacks() holds while calling handleAsyncUpdate(),
+    // so this blocks until any in-flight callback on this object has returned.
     impl->unregisterUpdater (this);
+    triggered.store (false, std::memory_order_relaxed);
 }
 
 void RealtimeAsyncUpdater::triggerAsyncUpdate()

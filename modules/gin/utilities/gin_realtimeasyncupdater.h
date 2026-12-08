@@ -65,12 +65,26 @@ public:
     */
     virtual void handleAsyncUpdate() = 0;
 
+protected:
+    /** Removes this object from the shared updater so handleAsyncUpdate() can no
+        longer be called on it.
+
+        The base class destructor calls this, but by then the derived part of the
+        object has already been destroyed and its vtable reset. If the host destroys
+        the owning object on a thread other than the message thread, a pending update
+        can race into a pure virtual call. Derived classes should call this as the
+        first statement of their own destructor, while their vtable is still intact.
+        Safe to call more than once.
+    */
+    void unregisterAsyncUpdater() noexcept;
+
 private:
     //==============================================================================
     class Impl;
     juce::SharedResourcePointer<Impl> impl;
 
-    std::atomic<bool> triggered;
+    std::atomic<bool> triggered { false };
+    std::atomic<bool> registered { false };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RealtimeAsyncUpdater)
 };

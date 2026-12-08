@@ -32,6 +32,15 @@ Parameter::Parameter (Processor& p, juce::String uid_, juce::String name_, juce:
 {
 }
 
+Parameter::~Parameter()
+{
+    // Both must run while the Parameter vtable is still live. Some hosts destroy the
+    // plugin off the message thread, which can race a pending async update or timer
+    // tick into a pure virtual call on a half-destroyed object.
+    unregisterAsyncUpdater();
+    stopTimer();
+}
+
 void Parameter::setUserValue (float v)
 {
     v = juce::jlimit(range.start, range.end, range.snapToLegalValue (v));
