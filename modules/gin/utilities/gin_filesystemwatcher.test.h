@@ -24,6 +24,9 @@ public:
         testFileDeletion();
         testFolderChanged();
 #endif
+#if JUCE_WINDOWS
+        testDestroyUnderCpuLoad();
+#endif
     }
 
 private:
@@ -223,6 +226,62 @@ private:
 
         juce::MessageManagerLock mmLock;
         watcher = nullptr;
+    }
+#endif
+
+#if JUCE_WINDOWS
+    class Spinner : public juce::Thread
+    {
+    public:
+        Spinner() : juce::Thread ("Spinner") {}
+
+        void run() override
+        {
+            while (! threadShouldExit())
+            {
+            }
+        }
+    };
+
+    void testDestroyUnderCpuLoad()
+    {
+        beginTest ("File System Watcher - Destroy Under CPU Load");
+
+        auto testDir = juce::File::getSpecialLocation (juce::File::tempDirectory)
+            .getChildFile ("GinFSWTest_" + juce::String::toHexString (juce::Random::getSystemRandom().nextInt()));
+
+        testDir.createDirectory();
+
+        // Load every core at low priority, which starves idle-priority threads but not normal-priority ones
+        juce::OwnedArray<Spinner> spinners;
+
+        for (int i = 0; i < 2 * juce::SystemStats::getNumCpus(); i++)
+            spinners.add (new Spinner())->startThread (juce::Thread::Priority::low);
+
+        double destroyMs = 0.0;
+
+        {
+            juce::MessageManagerLock mmLock;
+
+            auto watcher = std::make_unique<FileSystemWatcher>();
+            watcher->addFolder (testDir);
+
+            const auto start = juce::Time::getMillisecondCounterHiRes();
+            watcher = nullptr;
+            destroyMs = juce::Time::getMillisecondCounterHiRes() - start;
+        }
+
+        for (auto* spinner : spinners)
+            spinner->signalThreadShouldExit();
+
+        for (auto* spinner : spinners)
+            spinner->stopThread (-1);
+
+        spinners.clear();
+
+        expect (destroyMs < 500.0, "Should stop the watcher promptly under CPU load, took " + juce::String (destroyMs) + " ms");
+
+        testDir.deleteRecursively();
     }
 #endif
 };
