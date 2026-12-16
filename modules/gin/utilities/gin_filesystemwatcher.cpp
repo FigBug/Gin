@@ -271,7 +271,7 @@ public:
 
 
         if (folderHandle != INVALID_HANDLE_VALUE)
-            startThread (juce::Thread::Priority::background);
+            startThread();
     }
 
     ~Impl() override
