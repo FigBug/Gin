@@ -267,10 +267,12 @@ public:
         wcsncpy_s (path, folder.getFullPathName().toWideCharPointer(), _MAX_PATH - 1);
 
         folderHandle = CreateFileW (path, FILE_LIST_DIRECTORY, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                                    NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+                                    nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OVERLAPPED, nullptr);
 
+        stopEvent = CreateEventW (nullptr, TRUE, FALSE, nullptr);
+        readEvent = CreateEventW (nullptr, TRUE, FALSE, nullptr);
 
-        if (folderHandle != INVALID_HANDLE_VALUE)
+        if (folderHandle != INVALID_HANDLE_VALUE && stopEvent != nullptr && readEvent != nullptr)
             startThread();
     }
 
@@ -278,30 +280,53 @@ public:
     {
         if (isThreadRunning())
         {
-            signalThreadShouldExit();
+            SetEvent (stopEvent);
 
-            CancelIoEx (folderHandle, nullptr);
-
-            stopThread (1000);
+            // Wait without a timeout, because killing the thread can leave the Windows loader lock taken and hang the process
+            stopThread (-1);
         }
 
-        CloseHandle (folderHandle);
+        if (readEvent != nullptr)
+            CloseHandle (readEvent);
+
+        if (stopEvent != nullptr)
+            CloseHandle (stopEvent);
+
+        if (folderHandle != INVALID_HANDLE_VALUE)
+            CloseHandle (folderHandle);
     }
 
     void run() override
     {
-        constexpr int heapSize = 16 * 1024;
+        constexpr DWORD bufferSize = 16 * 1024;
+        constexpr DWORD notifyFilter = FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE
+                                     | FILE_NOTIFY_CHANGE_LAST_WRITE | FILE_NOTIFY_CHANGE_CREATION;
 
-        DWORD bytesOut = 0;
+        // Align `buffer` to `DWORD`, which `ReadDirectoryChangesW` requires
+        alignas (DWORD) uint8_t buffer[bufferSize] = {};
+
+        OVERLAPPED overlapped = {};
+        overlapped.hEvent = readEvent;
+
+        const HANDLE waitHandles[] = { stopEvent, readEvent };
 
         while (! threadShouldExit())
         {
-            uint8_t buffer[heapSize] = {};
-            const BOOL success = ReadDirectoryChangesW (folderHandle, buffer, heapSize, true,
-                                                        FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME | FILE_NOTIFY_CHANGE_SIZE | FILE_NOTIFY_CHANGE_LAST_WRITE | FILE_NOTIFY_CHANGE_CREATION,
-                                                        &bytesOut, nullptr, nullptr);
+            // Return from `run` when a read fails to start, so that the thread does not retry in a busy loop
+            if (! ReadDirectoryChangesW (folderHandle, buffer, bufferSize, true, notifyFilter, nullptr, &overlapped, nullptr))
+                break;
 
-            if (success && bytesOut > 0)
+            DWORD bytesOut = 0;
+
+            if (WaitForMultipleObjects (2, waitHandles, FALSE, INFINITE) != WAIT_OBJECT_0 + 1)
+            {
+                // Cancel and wait for the read, otherwise the kernel may write to `buffer` and `overlapped` after `run` returns
+                CancelIoEx (folderHandle, &overlapped);
+                GetOverlappedResult (folderHandle, &overlapped, &bytesOut, TRUE);
+                break;
+            }
+
+            if (GetOverlappedResult (folderHandle, &overlapped, &bytesOut, FALSE) && bytesOut > 0)
             {
                 uint8_t* rawData = buffer;
                 while (true)
@@ -357,7 +382,9 @@ public:
     FileSystemWatcher& owner;
     const juce::File folder;
 
-    HANDLE folderHandle;
+    HANDLE folderHandle = INVALID_HANDLE_VALUE;
+    HANDLE stopEvent = nullptr;
+    HANDLE readEvent = nullptr;
 };
 #endif
 
