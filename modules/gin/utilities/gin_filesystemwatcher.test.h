@@ -39,12 +39,14 @@ private:
         std::atomic<int> folderChangedCount {0};
         FileSystemWatcher::FileSystemEvent lastEvent = FileSystemWatcher::FileSystemEvent::undefined;
         juce::File lastFile;
+        juce::Array<juce::File> files;
 
         void fileChanged (const juce::File& f, FileSystemWatcher::FileSystemEvent fsEvent) override
         {
             fileChangedCount++;
             lastFile = f;
             lastEvent = fsEvent;
+            files.add (f);
         }
 
         void folderChanged (const juce::File&) override
@@ -244,14 +246,21 @@ private:
         watcher->addFolder (testDir);
         watcher->addListener (&listener);
 
+        // The watcher may resolve symlinks in the path it reports (FSEvents gives
+        // /private/var for /var on macOS), and events for folders can arrive after
+        // the events for files inside them, so compare paths relative to the test
+        // folder and look at everything reported rather than just the last file
         auto waitForFile = [&] (const juce::File& f)
         {
+            const auto suffix = juce::File::getSeparatorString() + f.getRelativePathFrom (testDir);
+
             for (int i = 0; i < 50; i++)
             {
                 {
                     juce::MessageManagerLock mmLock;
-                    if (listener.lastFile == f)
-                        return true;
+                    for (const auto& reported : listener.files)
+                        if (reported.getFullPathName().endsWith (suffix))
+                            return true;
                 }
                 juce::Thread::sleep (100);
             }
