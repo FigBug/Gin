@@ -23,6 +23,7 @@ public:
         testFileModification();
         testFileDeletion();
         testFolderChanged();
+        testSubfolders();
 #endif
 #if JUCE_WINDOWS
         testDestroyUnderCpuLoad();
@@ -220,6 +221,52 @@ private:
         }
 
         expect (listener.folderChangedCount > 0, "Should call folderChanged callback");
+
+        watcher->removeListener (&listener);
+        testDir.deleteRecursively();
+
+        juce::MessageManagerLock mmLock;
+        watcher = nullptr;
+    }
+
+    void testSubfolders()
+    {
+        beginTest ("File System Watcher - Subfolders");
+
+        auto testDir = juce::File::getSpecialLocation (juce::File::tempDirectory)
+            .getChildFile ("GinFSWTest_" + juce::String::toHexString (juce::Random::getSystemRandom().nextInt()));
+
+        auto existing = testDir.getChildFile ("existing");
+        existing.createDirectory();
+
+        auto watcher = std::make_unique<FileSystemWatcher>();
+        TestListener listener;
+        watcher->addFolder (testDir);
+        watcher->addListener (&listener);
+
+        auto waitForFile = [&] (const juce::File& f)
+        {
+            for (int i = 0; i < 50; i++)
+            {
+                {
+                    juce::MessageManagerLock mmLock;
+                    if (listener.lastFile == f)
+                        return true;
+                }
+                juce::Thread::sleep (100);
+            }
+            return false;
+        };
+
+        juce::Thread::sleep (500);
+
+        auto inExisting = existing.getChildFile ("a.txt");
+        inExisting.create();
+        expect (waitForFile (inExisting), "Should detect a file in an existing subfolder");
+
+        auto inNew = testDir.getChildFile ("new/nested/b.txt");
+        inNew.create();
+        expect (waitForFile (inNew), "Should detect a file in a new subfolder");
 
         watcher->removeListener (&listener);
         testDir.deleteRecursively();

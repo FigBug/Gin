@@ -142,10 +142,7 @@ public:
     {
         fd = inotify_init();
 
-        wd = inotify_add_watch (fd,
-                                folder.getFullPathName().toRawUTF8(),
-                                IN_ATTRIB | IN_CREATE | IN_DELETE | IN_DELETE_SELF |
-                                IN_MODIFY | IN_MOVE_SELF | IN_MOVED_TO | IN_MOVED_FROM);
+        addWatches (folder, false);
 
         startThread (juce::Thread::Priority::background);
     }
@@ -160,8 +157,7 @@ public:
         // Wait for thread to exit (poll() timeout will allow it to check threadShouldExit)
         stopThread (1000);
 
-        // Clean up inotify resources
-        inotify_rm_watch (fd, wd);
+        // Closing the descriptor removes all its watches
         close (fd);
     }
 
@@ -207,6 +203,17 @@ public:
                     {
                         iNotifyEvent = reinterpret_cast<const inotify_event*>(ptr);
 
+                        // The folder is gone, and its watch with it
+                        if (iNotifyEvent->mask & IN_IGNORED)
+                        {
+                            watches.erase (iNotifyEvent->wd);
+                            continue;
+                        }
+
+                        const auto watch = watches.find (iNotifyEvent->wd);
+                        if (watch == watches.end())
+                            continue;
+
                         FileSystemEvent eventType = undefined;
                         if (iNotifyEvent->mask & IN_CREATE)      eventType = FileSystemEvent::fileCreated;
                         else if (iNotifyEvent->mask & IN_CLOSE_WRITE) eventType = FileSystemEvent::fileUpdated;
@@ -218,8 +225,16 @@ public:
                         if (eventType == FileSystemEvent::undefined)
                             continue;
 
-                        Event e (folder.getFullPathName() + '/' + iNotifyEvent->name, eventType);
-                        events.write (e);
+                        const juce::File file (watch->second.getFullPathName() + '/' + iNotifyEvent->name);
+                        report (file, eventType);
+
+                        if (iNotifyEvent->mask & IN_ISDIR)
+                        {
+                            if (iNotifyEvent->mask & (IN_CREATE | IN_MOVED_TO))
+                                addWatches (file, true);
+                            else if (iNotifyEvent->mask & IN_MOVED_FROM)
+                                removeWatches (file);
+                        }
                     }
 
                     if (events.getNumReady() > 0)
@@ -245,13 +260,59 @@ public:
             owner.fileChanged (e->file, e->fsEvent);
     }
 
+    void report (const juce::File& file, FileSystemEvent eventType)
+    {
+        while (! events.write ({ file, eventType }) && ! threadShouldExit())
+        {
+            triggerAsyncUpdate();
+            wait (5);
+        }
+    }
+
+    // inotify watches single folders, so every subfolder gets a watch of its own.
+    // Files can land in a new folder before its watch exists, reportFiles covers those
+    void addWatches (const juce::File& dir, bool reportFiles)
+    {
+        const int wd = inotify_add_watch (fd,
+                                          dir.getFullPathName().toRawUTF8(),
+                                          IN_ATTRIB | IN_CREATE | IN_DELETE | IN_DELETE_SELF | IN_CLOSE_WRITE |
+                                          IN_MODIFY | IN_MOVE_SELF | IN_MOVED_TO | IN_MOVED_FROM);
+
+        if (wd < 0 || ! watches.emplace (wd, dir).second)
+            return;
+
+        if (reportFiles)
+            for (const auto& f : dir.findChildFiles (juce::File::findFiles, false))
+                report (f, FileSystemEvent::fileCreated);
+
+        for (const auto& sub : dir.findChildFiles (juce::File::findDirectories, false))
+            if (! sub.isSymbolicLink())
+                addWatches (sub, reportFiles);
+    }
+
+    void removeWatches (const juce::File& dir)
+    {
+        for (auto it = watches.begin(); it != watches.end();)
+        {
+            if (it->second == dir || it->second.isAChildOf (dir))
+            {
+                inotify_rm_watch (fd, it->first);
+                it = watches.erase (it);
+            }
+            else
+            {
+                ++it;
+            }
+        }
+    }
+
     FileSystemWatcher& owner;
     juce::File folder;
 
     LockFreeQueue<Event> events { 100 };
 
     int fd;
-    int wd;
+    std::map<int, juce::File> watches;
 };
 #endif
 
@@ -408,16 +469,11 @@ void FileSystemWatcher::addFolder (const juce::File& folder)
     // You can only listen to folders that exist
     jassert (folder.isDirectory());
 
-#if JUCE_LINUX
-    if ( ! getWatchedFolders().contains (folder))
-        watched.add (new Impl (*this, folder));
-#else
     for (auto parent : getWatchedFolders())
         if (folder == parent || folder.isAChildOf (parent))
             return;
 
     watched.add (new Impl (*this, folder));
-#endif
 }
 
 void FileSystemWatcher::removeFolder (const juce::File& folder)

@@ -19,16 +19,12 @@ For more information visit www.rabiensoftware.com
 
     Key Features:
     - Real-time file system change notifications
-    - Recursive subfolder watching (macOS and Windows)
+    - Recursive subfolder watching
     - Event coalescing to reduce callback frequency
     - Multiple folder watching
     - Create, modify, delete, and rename event tracking
     - Listener pattern for callbacks
     - Cross-platform (macOS, Windows, Linux)
-
-    Platform Differences:
-    - macOS/Windows: Recursively watches all subfolders automatically
-    - Linux: Only watches the specified folder (not subfolders)
 
     Event Coalescing:
     The watcher can coalesce multiple events for the same file within a time
