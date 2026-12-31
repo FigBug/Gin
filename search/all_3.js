@@ -118,7 +118,7 @@ var searchData=
   ['compressor_115',['compressor',['../classDynamics.html#a6b3502e2f88d8fd32b07239376f19576a05d3a93d33e9c50855b28f21a5e3dd4b',1,'Dynamics']]],
   ['computeborder_116',['computeBorder',['../classMainContentComponent.html#a807049485e5bdbe5fabd289ec4bb9f40',1,'MainContentComponent']]],
   ['connect_117',['connect',['../classAsyncWebsocket.html#ac4a1d21499ab2ebc02483485eb0c62b5',1,'AsyncWebsocket::connect()'],['../classSecureStreamingSocket.html#aea1e67df0bbf6e3f7cd82e7b6419c1e8',1,'SecureStreamingSocket::connect()']]],
-  ['connected_118',['connected',['../structGameControllerManager_1_1PollState.html#acfdb157eccc53e0de66e85dfa0af59b5',1,'GameControllerManager::PollState']]],
+  ['connected_118',['connected',['../structGameControllerManager_1_1State.html#a7094e25e77d1f941dd6076caf93b20eb',1,'GameControllerManager::State']]],
   ['constants_119',['Constants',['../classLayoutSupport.html#constants',1,'']]],
   ['constants_120',['constants',['../classParser.html#ab76e9b43d5f3a2489c0cb6d0cd1120ed',1,'Parser::constants'],['../classLayoutSupport.html#a2d8324e2010a8e045c3de98cc9476899',1,'LayoutSupport::constants']]],
   ['constantsstack_121',['ConstantsStack',['../classConstantsStack.html',1,'']]],

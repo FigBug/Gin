@@ -85,13 +85,13 @@ $(function() {
 
 <p><code>#include &lt;gin_gamecontrollermanager.h&gt;</code></p>
 
-<p>Inherits juce::Timer.</p>
+<p>Inherits juce::AsyncUpdater.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Listener" id="r_Listener"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameControllerManager_1_1Listener.html">Listener</a></td></tr>
-<tr class="memitem:PollState" id="r_PollState"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structGameControllerManager_1_1PollState.html">PollState</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of a single controller's state, written by a <a class="el" href="classGameControllerManager_1_1Backend.html" title="Platform extension point.">Backend</a>.  <a href="structGameControllerManager_1_1PollState.html#details">More...</a><br /></td></tr>
+<tr class="memitem:State" id="r_State"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structGameControllerManager_1_1State.html">State</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of a single controller's state, written by a <a class="el" href="classGameControllerManager_1_1Backend.html" title="Platform extension point.">Backend</a>.  <a href="structGameControllerManager_1_1State.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Backend" id="r_Backend"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameControllerManager_1_1Backend.html">Backend</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Platform extension point.  <a href="classGameControllerManager_1_1Backend.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -105,10 +105,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa4c0d59a38d1efae93c322ea7fbd489d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of currently-connected controllers.  <br /></td></tr>
 <tr class="memitem:a818a07a689e44a3502d49da13bdbc72b" id="r_a818a07a689e44a3502d49da13bdbc72b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a818a07a689e44a3502d49da13bdbc72b">setTriggerThreshold</a> (float threshold) noexcept</td></tr>
 <tr class="memdesc:a818a07a689e44a3502d49da13bdbc72b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trigger axis threshold above which the trigger is reported as a digital button press (Button::leftTrigger / Button::rightTrigger).  <br /></td></tr>
-<tr class="memitem:af5fb8aec4ed39ba5bd8c8d25efe7e9eb" id="r_af5fb8aec4ed39ba5bd8c8d25efe7e9eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5fb8aec4ed39ba5bd8c8d25efe7e9eb">setPollIntervalHz</a> (int hz)</td></tr>
-<tr class="memdesc:af5fb8aec4ed39ba5bd8c8d25efe7e9eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the poll rate.  <br /></td></tr>
-<tr class="memitem:a8320be37fadd9ff6a515f0f03870716c" id="r_a8320be37fadd9ff6a515f0f03870716c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8320be37fadd9ff6a515f0f03870716c">setIncludeJoysticks</a> (bool shouldInclude)</td></tr>
-<tr class="memdesc:a8320be37fadd9ff6a515f0f03870716c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Also report joysticks and gamepads that don't support XInput, for example classic digital joysticks and adapters.  <br /></td></tr>
 <tr class="memitem:a45b469bb036481dc914b23a0ffe366f2" id="r_a45b469bb036481dc914b23a0ffe366f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45b469bb036481dc914b23a0ffe366f2">addListener</a> (<a class="el" href="classGameControllerManager_1_1Listener.html">Listener</a> *l)</td></tr>
 <tr class="memitem:aeebd508f1b0504d403fd89a85504370b" id="r_aeebd508f1b0504d403fd89a85504370b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeebd508f1b0504d403fd89a85504370b">removeListener</a> (<a class="el" href="classGameControllerManager_1_1Listener.html">Listener</a> *l)</td></tr>
 </table><table class="memberdecls">
@@ -139,7 +135,8 @@ public:
 private:
     gin::GameControllerManager controllers;
 };
-</pre><p>The manager polls platform backends on a timer (default 60 Hz) and diffs state against the previous frame to emit listener callbacks. Polling rate can be changed with <a class="el" href="#af5fb8aec4ed39ba5bd8c8d25efe7e9eb" title="Sets the poll rate.">setPollIntervalHz()</a>. </p>
+</pre><p>There is no polling: the system reports every change, and listeners get it right away. Controllers that are already plugged in are reported shortly after the manager is created.</p>
+<p>All joysticks and gamepads the system knows are included. On Windows the ones with XInput use the first four ports and all others the rest. For joysticks with only one stick it's also the d-pad, and the first button is faceDown. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="af7e49510afa1a427ef571176b704bb49" name="af7e49510afa1a427ef571176b704bb49"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af7e49510afa1a427ef571176b704bb49">&#9670;&#160;</a></span>GameControllerManager()</h2>
@@ -268,48 +265,6 @@ private:
 <p class="reference">References <a class="el" href="#a818a07a689e44a3502d49da13bdbc72b">setTriggerThreshold()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a818a07a689e44a3502d49da13bdbc72b">setTriggerThreshold()</a>.</p>
-
-</div>
-</div>
-<a id="af5fb8aec4ed39ba5bd8c8d25efe7e9eb" name="af5fb8aec4ed39ba5bd8c8d25efe7e9eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af5fb8aec4ed39ba5bd8c8d25efe7e9eb">&#9670;&#160;</a></span>setPollIntervalHz()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GameControllerManager::setPollIntervalHz </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hz</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the poll rate. </p>
-<p>Range is clamped to 10..240 Hz. Default 60. </p>
-
-</div>
-</div>
-<a id="a8320be37fadd9ff6a515f0f03870716c" name="a8320be37fadd9ff6a515f0f03870716c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8320be37fadd9ff6a515f0f03870716c">&#9670;&#160;</a></span>setIncludeJoysticks()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GameControllerManager::setIncludeJoysticks </td>
-          <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>shouldInclude</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Also report joysticks and gamepads that don't support XInput, for example classic digital joysticks and adapters. </p>
-<p>Off by default, because flight sticks, wheels and pedals show up as well.</p>
-<p>They use the ports from 4 up and don't wait for the next poll, listeners get every change right away. A stick is also the d-pad if there's no other one, and the first button is faceDown.</p>
-<p>This is for Windows. On Linux they are always there, on <a class="el" href="namespacemacOS.html" title="macOS-specific image conversion utilities.">macOS</a> this does nothing. Windows sends their input to one window per process, so in a plugin host only one plugin gets it. </p>
 
 </div>
 </div>

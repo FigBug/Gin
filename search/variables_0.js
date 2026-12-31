@@ -29,5 +29,5 @@ var searchData=
   ['authors_26',['authors',['../classPatchBrowser.html#a1becbf2ecebca6e5a2ba2533b619b952',1,'PatchBrowser']]],
   ['authorsmodel_27',['authorsModel',['../classPatchBrowser.html#a62a7cf5ab56615e84109ced00beb6dcb',1,'PatchBrowser']]],
   ['autoopenmididevices_28',['autoOpenMidiDevices',['../classStandalonePluginHolder.html#ab167cba8a89e4a376c360b624ff6a70a',1,'StandalonePluginHolder']]],
-  ['axes_29',['axes',['../structGameControllerManager_1_1PollState.html#a929a6845b39f6ba3ec95dc7bc39ecb1c',1,'GameControllerManager::PollState']]]
+  ['axes_29',['axes',['../structGameControllerManager_1_1State.html#a3047dd62813654a0c453f835e5d3780a',1,'GameControllerManager::State']]]
 ];

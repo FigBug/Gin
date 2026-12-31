@@ -45,7 +45,7 @@ var searchData=
   ['point_42',['Point',['../classPoint.html#ae6a75fcca567819ab05482257ce36bdc',1,'Point::Point()=default'],['../classPoint.html#a9853b0631fc1e4c3ec3fab8ac26314a9',1,'Point::Point(T x_, T y_)']]],
   ['point3d_43',['Point3D',['../structPoint3D.html#aef22b75214da0b53ebfe5476d226d507',1,'Point3D::Point3D()=default'],['../structPoint3D.html#a72f3967b146c5785744bd66e1cbea0f9',1,'Point3D::Point3D(const Vec3f &amp;pos, float sz=1.0f, juce::Colour c=juce::Colours::white)'],['../structPoint3D.html#a1df8497dce8e5a817f3cb84d471f35cd',1,'Point3D::Point3D(float x, float y, float z, float sz=1.0f, juce::Colour c=juce::Colours::white)']]],
   ['pointatangle_44',['pointAtAngle',['../classEllipse.html#a90b05cb7088d88adba384c9aca614628',1,'Ellipse']]],
-  ['poll_45',['poll',['../classGameControllerManager_1_1Backend.html#ac2c66d8f77d04d25bb37fe0d9ca91545',1,'GameControllerManager::Backend::poll()'],['../classWebSocket.html#a785d925bd20d28b752313cc02991186e',1,'WebSocket::poll()']]],
+  ['poll_45',['poll',['../classWebSocket.html#a785d925bd20d28b752313cc02991186e',1,'WebSocket']]],
   ['pop_46',['pop',['../classLockFreeQueue.html#a7f38b21941a29a7169e58c1311c9bba2',1,'LockFreeQueue::pop()'],['../classAudioFifo.html#ad739bd1e9287145381242caddbb2dfff',1,'AudioFifo::pop()']]],
   ['popaudiobuffer_47',['popAudioBuffer',['../classResamplingFifo.html#a18fbc4f4369ffdddc6ceacbb95b7997e',1,'ResamplingFifo']]],
   ['popaudiobufferadding_48',['popAudioBufferAdding',['../classResamplingFifo.html#a47dc09197a7612e3b1d1f3bc31b99be3',1,'ResamplingFifo']]],

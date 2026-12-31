@@ -233,7 +233,7 @@ var searchData=
   ['getslider_230',['getSlider',['../classFader.html#a68a58ea9034c9fead1b0da8dd74c5d93',1,'Fader::getSlider()'],['../classKnob.html#ac05fa06700049ec66ecd12f777e2c5cd',1,'Knob::getSlider()']]],
   ['getsource_231',['getSource',['../classModulationSourceButton.html#ae97d6793e2fc77db49acfa8e48745f9e',1,'ModulationSourceButton']]],
   ['getsourcesamplerate_232',['getSourceSampleRate',['../classSamplePlayer.html#a207ce7687b7acb6b83595d1422abbb53',1,'SamplePlayer']]],
-  ['getstate_233',['getState',['../classValueTreeObject.html#a69c86083b741fd75d3641515be7bb172',1,'ValueTreeObject::getState()'],['../classADSR.html#a9b2307478e8638d97ce6fddf2540e9e6',1,'ADSR::getState()'],['../classAnalogADSR.html#aa800869aa2b0f0fef2bac1b428487483',1,'AnalogADSR::getState()'],['../classParameter.html#a5a30a4d6e5fb11e10fd040227f1a08e4',1,'Parameter::getState()']]],
+  ['getstate_233',['getState',['../classValueTreeObject.html#a69c86083b741fd75d3641515be7bb172',1,'ValueTreeObject::getState()'],['../classGameControllerManager_1_1Backend.html#a3692d25ce48d706798f80a2812244f8a',1,'GameControllerManager::Backend::getState()'],['../classADSR.html#a9b2307478e8638d97ce6fddf2540e9e6',1,'ADSR::getState()'],['../classAnalogADSR.html#aa800869aa2b0f0fef2bac1b428487483',1,'AnalogADSR::getState()'],['../classParameter.html#a5a30a4d6e5fb11e10fd040227f1a08e4',1,'Parameter::getState()']]],
   ['getstateinformation_234',['getStateInformation',['../classProcessor.html#ad2e33e15dd248d9478b4a55d8eb5e36f',1,'Processor']]],
   ['getstatevalues_235',['getStateValues',['../classAnimatedProperties.html#ab37436ec781adab7cc8927f8a758bf2c',1,'AnimatedProperties']]],
   ['getstatexml_236',['getStateXml',['../classProcessor.html#a68fdac47b3209d2b8cf30922c68daea1',1,'Processor']]],

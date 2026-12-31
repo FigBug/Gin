@@ -142,6 +142,6 @@ var searchData=
   ['average_139',['Average',['../group__gin__graphics-images.html#gga30323fa90e24ca484998b9fba6c40e85ab3c87ec2c47256239220b24e46acda7f',1,'gin_imageeffects.h']]],
   ['average_140',['average',['../classRollingAverage.html#a941797e5f59cbdfce52faa655bd1b7f3',1,'RollingAverage']]],
   ['avir_141',['avir',['../group__gin__graphics-images.html#ggaedc0b4c54cea2c3df1788ebf8ee9b07baaae7bcc17abf4bc918dff20738003b04',1,'gin_imageeffects.h']]],
-  ['axes_142',['axes',['../structGameControllerManager_1_1PollState.html#a929a6845b39f6ba3ec95dc7bc39ecb1c',1,'GameControllerManager::PollState']]],
+  ['axes_142',['axes',['../structGameControllerManager_1_1State.html#a3047dd62813654a0c453f835e5d3780a',1,'GameControllerManager::State']]],
   ['axis_143',['Axis',['../classGameController.html#a9b9aaaaf38aa420262c310a5dc0a6f31',1,'GameController']]]
 ];

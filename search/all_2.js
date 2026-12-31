@@ -60,5 +60,5 @@ var searchData=
   ['buffer_57',['buffer',['../classDelayLine.html#a93574b33770845363b409a6578919369',1,'DelayLine']]],
   ['build_58',['build',['../classModMatrix.html#a34daa946cb85440762ff041e995e670c',1,'ModMatrix']]],
   ['button_59',['Button',['../classGameController.html#a6d925e0cc0db2aa51ad31f13fc4de069',1,'GameController']]],
-  ['buttons_60',['buttons',['../structGameControllerManager_1_1PollState.html#af3d7cc422ae9943f0dda4c5af8f4dc5e',1,'GameControllerManager::PollState']]]
+  ['buttons_60',['buttons',['../structGameControllerManager_1_1State.html#a8141a20dd9fd4050401a7ae580527815',1,'GameControllerManager::State']]]
 ];

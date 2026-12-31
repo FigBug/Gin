@@ -20,5 +20,5 @@ var searchData=
   ['browsebutton_17',['browseButton',['../classTitleBar.html#ad008b68a5bcd5442577468bf031c596b',1,'TitleBar']]],
   ['bubble_18',['bubble',['../classMultiParamComponent.html#afed6013095e1e2ced271cda5ccecb7d2',1,'MultiParamComponent']]],
   ['buffer_19',['buffer',['../classDelayLine.html#a93574b33770845363b409a6578919369',1,'DelayLine']]],
-  ['buttons_20',['buttons',['../structGameControllerManager_1_1PollState.html#af3d7cc422ae9943f0dda4c5af8f4dc5e',1,'GameControllerManager::PollState']]]
+  ['buttons_20',['buttons',['../structGameControllerManager_1_1State.html#a8141a20dd9fd4050401a7ae580527815',1,'GameControllerManager::State']]]
 ];

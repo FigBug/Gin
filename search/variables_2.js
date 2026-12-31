@@ -15,7 +15,7 @@ var searchData=
   ['compmap_12',['compMap',['../classParser.html#a656b1601d2e19985a88a7c01f6bff472',1,'Parser::compMap'],['../classLayoutSupport.html#a64e4cec77592001d42f39fe9203c189b',1,'LayoutSupport::compMap']]],
   ['componentfactory_13',['componentFactory',['../classLayoutSupport.html#afa140cbacf0c2d87407af252e698085b',1,'LayoutSupport']]],
   ['componentproperty_14',['componentProperty',['../classTransition.html#afc32d9003bba5fa90f48383d40df46dc',1,'Transition']]],
-  ['connected_15',['connected',['../structGameControllerManager_1_1PollState.html#acfdb157eccc53e0de66e85dfa0af59b5',1,'GameControllerManager::PollState']]],
+  ['connected_15',['connected',['../structGameControllerManager_1_1State.html#a7094e25e77d1f941dd6076caf93b20eb',1,'GameControllerManager::State']]],
   ['constants_16',['constants',['../classParser.html#ab76e9b43d5f3a2489c0cb6d0cd1120ed',1,'Parser::constants'],['../classLayoutSupport.html#a2d8324e2010a8e045c3de98cc9476899',1,'LayoutSupport::constants']]],
   ['constrainer_17',['constrainer',['../classScaledPluginEditor.html#a60386513e16a1338099db5bd6908ade5',1,'ScaledPluginEditor']]],
   ['contents_18',['contents',['../structLayoutSupport_1_1JsonFile.html#af1489bbd2cb31e2b42330866f67c2e0f',1,'LayoutSupport::JsonFile']]],

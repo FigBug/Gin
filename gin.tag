@@ -808,7 +808,7 @@
     <filename>gin__gamecontrollermanager_8h.html</filename>
     <class kind="class">GameControllerManager</class>
     <class kind="class">GameControllerManager::Listener</class>
-    <class kind="struct">GameControllerManager::PollState</class>
+    <class kind="struct">GameControllerManager::State</class>
     <class kind="class">GameControllerManager::Backend</class>
   </compound>
   <compound kind="file">
@@ -5490,17 +5490,10 @@
     </member>
     <member kind="function" virtualness="pure">
       <type>virtual void</type>
-      <name>poll</name>
+      <name>getState</name>
       <anchorfile>classGameControllerManager_1_1Backend.html</anchorfile>
-      <anchor>ac2c66d8f77d04d25bb37fe0d9ca91545</anchor>
-      <arglist>(int port, PollState &amp;out)=0</arglist>
-    </member>
-    <member kind="function" virtualness="virtual">
-      <type>virtual void</type>
-      <name>setIncludeJoysticks</name>
-      <anchorfile>classGameControllerManager_1_1Backend.html</anchorfile>
-      <anchor>a35a2a56534cc7001bdebfecc498a4011</anchor>
-      <arglist>(bool)</arglist>
+      <anchor>a3692d25ce48d706798f80a2812244f8a</anchor>
+      <arglist>(int port, State &amp;out)=0</arglist>
     </member>
     <member kind="variable">
       <type>std::function&lt; void(int port)&gt;</type>
@@ -9865,7 +9858,7 @@
     <name>GameControllerManager</name>
     <filename>classGameControllerManager.html</filename>
     <class kind="class">GameControllerManager::Listener</class>
-    <class kind="struct">GameControllerManager::PollState</class>
+    <class kind="struct">GameControllerManager::State</class>
     <class kind="class">GameControllerManager::Backend</class>
     <member kind="function">
       <type></type>
@@ -9901,20 +9894,6 @@
       <anchorfile>classGameControllerManager.html</anchorfile>
       <anchor>a818a07a689e44a3502d49da13bdbc72b</anchor>
       <arglist>(float threshold) noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setPollIntervalHz</name>
-      <anchorfile>classGameControllerManager.html</anchorfile>
-      <anchor>af5fb8aec4ed39ba5bd8c8d25efe7e9eb</anchor>
-      <arglist>(int hz)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>setIncludeJoysticks</name>
-      <anchorfile>classGameControllerManager.html</anchorfile>
-      <anchor>a8320be37fadd9ff6a515f0f03870716c</anchor>
-      <arglist>(bool shouldInclude)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -18653,38 +18632,6 @@
       <arglist></arglist>
     </member>
   </compound>
-  <compound kind="struct">
-    <name>GameControllerManager::PollState</name>
-    <filename>structGameControllerManager_1_1PollState.html</filename>
-    <member kind="variable">
-      <type>bool</type>
-      <name>connected</name>
-      <anchorfile>structGameControllerManager_1_1PollState.html</anchorfile>
-      <anchor>acfdb157eccc53e0de66e85dfa0af59b5</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>juce::String</type>
-      <name>name</name>
-      <anchorfile>structGameControllerManager_1_1PollState.html</anchorfile>
-      <anchor>a8bc7b5e9dc2b15501ea4e231e36428cd</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>std::array&lt; bool,(size_t) GameController::Button::numButtons &gt;</type>
-      <name>buttons</name>
-      <anchorfile>structGameControllerManager_1_1PollState.html</anchorfile>
-      <anchor>af3d7cc422ae9943f0dda4c5af8f4dc5e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>std::array&lt; float,(size_t) GameController::Axis::numAxes &gt;</type>
-      <name>axes</name>
-      <anchorfile>structGameControllerManager_1_1PollState.html</anchorfile>
-      <anchor>a929a6845b39f6ba3ec95dc7bc39ecb1c</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
   <compound kind="class">
     <name>Polygon</name>
     <filename>classPolygon.html</filename>
@@ -22634,6 +22581,38 @@
       <name>messageBox</name>
       <anchorfile>classStandalonePluginHolder.html</anchorfile>
       <anchor>a4e9dc443415ba2651b5507685a37a4fc</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>GameControllerManager::State</name>
+    <filename>structGameControllerManager_1_1State.html</filename>
+    <member kind="variable">
+      <type>bool</type>
+      <name>connected</name>
+      <anchorfile>structGameControllerManager_1_1State.html</anchorfile>
+      <anchor>a7094e25e77d1f941dd6076caf93b20eb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>juce::String</type>
+      <name>name</name>
+      <anchorfile>structGameControllerManager_1_1State.html</anchorfile>
+      <anchor>aef0bf09d7ade5bbf8eb5e6f2d36abb1a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::array&lt; bool,(size_t) GameController::Button::numButtons &gt;</type>
+      <name>buttons</name>
+      <anchorfile>structGameControllerManager_1_1State.html</anchorfile>
+      <anchor>a8141a20dd9fd4050401a7ae580527815</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>std::array&lt; float,(size_t) GameController::Axis::numAxes &gt;</type>
+      <name>axes</name>
+      <anchorfile>structGameControllerManager_1_1State.html</anchorfile>
+      <anchor>a3047dd62813654a0c453f835e5d3780a</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -26681,7 +26660,7 @@
     <class kind="class">GameController</class>
     <class kind="class">GameControllerManager</class>
     <class kind="class">GameControllerManager::Listener</class>
-    <class kind="struct">GameControllerManager::PollState</class>
+    <class kind="struct">GameControllerManager::State</class>
     <class kind="class">GameControllerManager::Backend</class>
   </compound>
   <compound kind="group">
