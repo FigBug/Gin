@@ -5495,6 +5495,20 @@
       <anchor>ac2c66d8f77d04d25bb37fe0d9ca91545</anchor>
       <arglist>(int port, PollState &amp;out)=0</arglist>
     </member>
+    <member kind="function" virtualness="virtual">
+      <type>virtual void</type>
+      <name>setIncludeJoysticks</name>
+      <anchorfile>classGameControllerManager_1_1Backend.html</anchorfile>
+      <anchor>a35a2a56534cc7001bdebfecc498a4011</anchor>
+      <arglist>(bool)</arglist>
+    </member>
+    <member kind="variable">
+      <type>std::function&lt; void(int port)&gt;</type>
+      <name>onStateChanged</name>
+      <anchorfile>classGameControllerManager_1_1Backend.html</anchorfile>
+      <anchor>a4fac43c2dce370b21ccef8b51d6a3a9e</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="struct">
     <name>BackInEasing</name>
@@ -9894,6 +9908,13 @@
       <anchorfile>classGameControllerManager.html</anchorfile>
       <anchor>af5fb8aec4ed39ba5bd8c8d25efe7e9eb</anchor>
       <arglist>(int hz)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>setIncludeJoysticks</name>
+      <anchorfile>classGameControllerManager.html</anchorfile>
+      <anchor>a8320be37fadd9ff6a515f0f03870716c</anchor>
+      <arglist>(bool shouldInclude)</arglist>
     </member>
     <member kind="function">
       <type>void</type>
@@ -26549,49 +26570,6 @@
     </member>
   </compound>
   <compound kind="group">
-    <name>gin_dsp-components</name>
-    <title>components</title>
-    <filename>group__gin__dsp-components.html</filename>
-    <class kind="class">AudioSamplerBufferComponent</class>
-    <class kind="class">AudioSamplerBufferComponent::ScopedViewState</class>
-    <class kind="class">DynamicsMeter</class>
-    <class kind="class">LevelMeter</class>
-    <class kind="class">MidiFileComponent</class>
-    <class kind="class">SpectrumAnalyzer</class>
-    <class kind="class">TriggeredScope</class>
-    <class kind="class">WaveformComponent</class>
-    <class kind="class">WavetableComponent</class>
-    <class kind="class">XYScope</class>
-  </compound>
-  <compound kind="group">
-    <name>gin_gui-components</name>
-    <title>components</title>
-    <filename>group__gin__gui-components.html</filename>
-    <class kind="class">ComponentGrid</class>
-    <class kind="struct">ComponentGrid::DragInfo</class>
-    <class kind="class">ComponentViewer</class>
-    <class kind="class">GinLookAndFeel</class>
-    <class kind="class">MapViewer</class>
-    <class kind="class">PropertyComponentBase</class>
-    <class kind="class">FilePropertyComponent</class>
-    <class kind="class">ColourPropertyComponent</class>
-    <class kind="class">SVGButton</class>
-    <member kind="function">
-      <type>void</type>
-      <name>addAndMakeVisible</name>
-      <anchorfile>group__gin__gui-components.html</anchorfile>
-      <anchor>ga66410efb088d24a02a86b4c6191e2866</anchor>
-      <arglist>(juce::Component &amp;parent, juce::Array&lt; juce::Component * &gt; children)</arglist>
-    </member>
-    <member kind="function">
-      <type>void</type>
-      <name>addAndMakeVisible</name>
-      <anchorfile>group__gin__gui-components.html</anchorfile>
-      <anchor>gaa5dca7c16023c4ec901f0db44aaf89de</anchor>
-      <arglist>(juce::Component &amp;parent, std::initializer_list&lt; juce::Component * &gt; children)</arglist>
-    </member>
-  </compound>
-  <compound kind="group">
     <name>gin_plugin-components</name>
     <title>components</title>
     <filename>group__gin__plugin-components.html</filename>
@@ -26651,6 +26629,49 @@
       <anchorfile>group__gin__plugin-components.html</anchorfile>
       <anchor>gae617c6797d9252a57e49dc7bef2f487b</anchor>
       <arglist>(juce::Graphics &amp;g, juce::Rectangle&lt; int &gt; rc, juce::Colour c1, juce::Colour c2)</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>gin_dsp-components</name>
+    <title>components</title>
+    <filename>group__gin__dsp-components.html</filename>
+    <class kind="class">AudioSamplerBufferComponent</class>
+    <class kind="class">AudioSamplerBufferComponent::ScopedViewState</class>
+    <class kind="class">DynamicsMeter</class>
+    <class kind="class">LevelMeter</class>
+    <class kind="class">MidiFileComponent</class>
+    <class kind="class">SpectrumAnalyzer</class>
+    <class kind="class">TriggeredScope</class>
+    <class kind="class">WaveformComponent</class>
+    <class kind="class">WavetableComponent</class>
+    <class kind="class">XYScope</class>
+  </compound>
+  <compound kind="group">
+    <name>gin_gui-components</name>
+    <title>components</title>
+    <filename>group__gin__gui-components.html</filename>
+    <class kind="class">ComponentGrid</class>
+    <class kind="struct">ComponentGrid::DragInfo</class>
+    <class kind="class">ComponentViewer</class>
+    <class kind="class">GinLookAndFeel</class>
+    <class kind="class">MapViewer</class>
+    <class kind="class">PropertyComponentBase</class>
+    <class kind="class">FilePropertyComponent</class>
+    <class kind="class">ColourPropertyComponent</class>
+    <class kind="class">SVGButton</class>
+    <member kind="function">
+      <type>void</type>
+      <name>addAndMakeVisible</name>
+      <anchorfile>group__gin__gui-components.html</anchorfile>
+      <anchor>ga66410efb088d24a02a86b4c6191e2866</anchor>
+      <arglist>(juce::Component &amp;parent, juce::Array&lt; juce::Component * &gt; children)</arglist>
+    </member>
+    <member kind="function">
+      <type>void</type>
+      <name>addAndMakeVisible</name>
+      <anchorfile>group__gin__gui-components.html</anchorfile>
+      <anchor>gaa5dca7c16023c4ec901f0db44aaf89de</anchor>
+      <arglist>(juce::Component &amp;parent, std::initializer_list&lt; juce::Component * &gt; children)</arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -26996,8 +27017,8 @@
     <name>gin</name>
     <title>gin</title>
     <filename>group__gin.html</filename>
-    <subgroup>gin-utilities</subgroup>
     <subgroup>gin-geometry</subgroup>
+    <subgroup>gin-utilities</subgroup>
   </compound>
   <compound kind="group">
     <name>gin_3d</name>
@@ -27015,8 +27036,8 @@
     <name>gin_dsp</name>
     <title>gin_dsp</title>
     <filename>group__gin__dsp.html</filename>
-    <subgroup>gin_dsp-components</subgroup>
     <subgroup>gin_dsp-dsp</subgroup>
+    <subgroup>gin_dsp-components</subgroup>
   </compound>
   <compound kind="group">
     <name>gin_graphics</name>
@@ -27030,8 +27051,8 @@
     <title>gin_gui</title>
     <filename>group__gin__gui.html</filename>
     <subgroup>gin_gui-components</subgroup>
-    <subgroup>gin_gui-utilities</subgroup>
     <subgroup>gin_gui-images</subgroup>
+    <subgroup>gin_gui-utilities</subgroup>
   </compound>
   <compound kind="group">
     <name>gin_location</name>
@@ -27055,10 +27076,10 @@
     <name>gin_plugin</name>
     <title>gin_plugin</title>
     <filename>group__gin__plugin.html</filename>
-    <subgroup>gin_plugin-lookandfeel</subgroup>
-    <subgroup>gin_plugin-components</subgroup>
     <subgroup>gin_plugin-plugin</subgroup>
+    <subgroup>gin_plugin-lookandfeel</subgroup>
     <subgroup>gin_plugin-resources</subgroup>
+    <subgroup>gin_plugin-components</subgroup>
   </compound>
   <compound kind="group">
     <name>gin_remote</name>
@@ -27070,8 +27091,8 @@
     <name>gin_simd</name>
     <title>gin_simd</title>
     <filename>group__gin__simd.html</filename>
-    <subgroup>gin_simd-math</subgroup>
     <subgroup>gin_simd-mipp</subgroup>
+    <subgroup>gin_simd-math</subgroup>
   </compound>
   <compound kind="group">
     <name>gin_standaloneplugin</name>

@@ -31,7 +31,7 @@ var searchData=
   ['onrecordingstarted_28',['onRecordingStarted',['../classAudioRecorder.html#a22f31b79d753963f67aac8d9f13312dc',1,'AudioRecorder']]],
   ['onrecordingstopped_29',['onRecordingStopped',['../classAudioRecorder.html#aeac0ce1c8392f4d23858b17aeb524ee7',1,'AudioRecorder']]],
   ['onsave_30',['onSave',['../classMSEGComponent.html#a11aeba0d1955afa5cedc7dd3b79597fb',1,'MSEGComponent']]],
-  ['onstatechanged_31',['onStateChanged',['../classTextHistory.html#a1ca05b44dd6daf91540feca47ad7a0ab',1,'TextHistory']]],
+  ['onstatechanged_31',['onStateChanged',['../classTextHistory.html#a1ca05b44dd6daf91540feca47ad7a0ab',1,'TextHistory::onStateChanged'],['../classGameControllerManager_1_1Backend.html#a4fac43c2dce370b21ccef8b51d6a3a9e',1,'GameControllerManager::Backend::onStateChanged']]],
   ['onstep_32',['onStep',['../classAnimatedProperties.html#af7a312a9a62e92a607b5fe184a592881',1,'AnimatedProperties']]],
   ['ontext_33',['onText',['../classAsyncWebsocket.html#aa13c72a5601e9d9d23afb0ff7802ae94',1,'AsyncWebsocket']]],
   ['ontextfromvalue_34',['onTextFromValue',['../classModMatrixBox_1_1Row_1_1DepthSlider.html#ad47dff66e13d3d90a6f2bc1ee7f7bf3b',1,'ModMatrixBox::Row::DepthSlider::onTextFromValue'],['../classModulationDepthSlider.html#a53d08280e35e02133438ad8b0db58af8',1,'ModulationDepthSlider::onTextFromValue']]],
