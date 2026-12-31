@@ -108,7 +108,7 @@ Gin is organized into focused modules that can be included independently:
 - **SecureStreamingSocket** - SSL/TLS socket support
 
 ### Game Controllers (gin_controllers)
-- **GameControllerManager** - Cross-platform manager polling up to 8 controllers
+- **GameControllerManager** - Cross-platform manager for up to 8 controllers and joysticks, with events instead of polling
 - **GameController** - Unified button and axis state with listener callbacks
 - **Platform backends** - XInput and Raw Input on Windows, GameController framework on macOS, joydev on Linux
 

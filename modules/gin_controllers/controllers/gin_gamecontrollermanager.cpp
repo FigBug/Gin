@@ -22,12 +22,13 @@ GameControllerManager::GameControllerManager()
 
     backend->onStateChanged = [this] (int port) { updateController (port); };
 
-    setPollIntervalHz (60);
+    // The listeners aren't there yet
+    triggerAsyncUpdate();
 }
 
 GameControllerManager::~GameControllerManager()
 {
-    stopTimer();
+    cancelPendingUpdate();
 }
 
 GameController* GameControllerManager::getController (int index) noexcept
@@ -44,18 +45,7 @@ int GameControllerManager::getNumConnectedControllers() const noexcept
     return n;
 }
 
-void GameControllerManager::setPollIntervalHz (int hz)
-{
-    hz = juce::jlimit (10, 240, hz);
-    startTimerHz (hz);
-}
-
-void GameControllerManager::setIncludeJoysticks (bool shouldInclude)
-{
-    backend->setIncludeJoysticks (shouldInclude);
-}
-
-void GameControllerManager::timerCallback()
+void GameControllerManager::handleAsyncUpdate()
 {
     for (int i = 0; i < controllers.size(); ++i)
         updateController (i);
@@ -65,8 +55,8 @@ void GameControllerManager::updateController (int port)
 {
     auto* c = controllers[port];
 
-    PollState s;
-    backend->poll (port, s);
+    State s;
+    backend->getState (port, s);
 
     // Promote analog trigger crossings to digital trigger buttons.
     s.buttons[(size_t) GameController::Button::leftTrigger]

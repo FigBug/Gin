@@ -8,40 +8,152 @@
 // Note: <GameController/GameController.h> is imported at global scope from
 // gin_controllers.mm before this file is included inside namespace gin.
 
-class GameControllerMacBackend : public GameControllerManager::Backend
+/** All controllers GameController.framework knows. A controller only calls one
+    handler, so everybody shares this through a SharedResourcePointer. Message
+    thread only.
+*/
+class MacControllers
 {
 public:
-    GameControllerMacBackend()
+    class Listener
     {
+    public:
+        virtual ~Listener() = default;
+
+        /** Called for every change, and when a controller is plugged in or out. */
+        virtual void controllerChanged (int port) = 0;
+    };
+
+    MacControllers()
+    {
+        const auto observe = [] (NSNotificationName name, std::function<void (GCController*)> callback)
+        {
+            return [[NSNotificationCenter defaultCenter] addObserverForName: name
+                                                                     object: nil
+                                                                      queue: [NSOperationQueue mainQueue]
+                                                                 usingBlock: ^(NSNotification* n)
+                                                                 {
+                                                                     // A listener may be the last one who uses this
+                                                                     const juce::SharedResourcePointer<MacControllers> keepAlive;
+                                                                     callback ((GCController*) n.object);
+                                                                 }];
+        };
+
+        connectObserver    = observe (GCControllerDidConnectNotification,    [this] (GCController* c) { add (c); });
+        disconnectObserver = observe (GCControllerDidDisconnectNotification, [this] (GCController* c) { remove (c); });
+
+        for (GCController* c in [GCController controllers])
+            add (c);
+
         // GameController.framework discovers controllers asynchronously — calling
         // startWirelessControllerDiscoveryWithCompletionHandler kicks off the BT
         // scan so wireless pads show up shortly after the app starts.
         [GCController startWirelessControllerDiscoveryWithCompletionHandler: ^{}];
     }
 
-    ~GameControllerMacBackend() override
+    ~MacControllers()
     {
         [GCController stopWirelessControllerDiscovery];
 
-        for (id ptr : pinned)
-            if (ptr != nil)
-                CFRelease ((__bridge CFTypeRef) ptr);
-        pinned.clear();
+        [[NSNotificationCenter defaultCenter] removeObserver: connectObserver];
+        [[NSNotificationCenter defaultCenter] removeObserver: disconnectObserver];
+
+        for (int port = 0; port < (int) pinned.size(); ++port)
+            unpin (port);
     }
 
-    void poll (int port, GameControllerManager::PollState& s) override
+    /** nil if there's none. */
+    GCController* getController (int port) const
+    {
+        return (__bridge GCController*) pinned[(size_t) port];
+    }
+
+    void addListener    (Listener* l)  { listeners.add (l); }
+    void removeListener (Listener* l)  { listeners.remove (l); }
+
+private:
+    int findPort (GCController* c) const
+    {
+        for (int port = 0; port < (int) pinned.size(); ++port)
+            if (getController (port) == c)
+                return port;
+
+        return -1;
+    }
+
+    void add (GCController* c)
+    {
+        const auto port = findPort (nil);
+        if (c == nil || port < 0 || findPort (c) >= 0)
+            return;
+
+        pinned[(size_t) port] = c;
+        CFRetain ((__bridge CFTypeRef) c);
+
+        c.extendedGamepad.valueChangedHandler = ^(GCExtendedGamepad*, GCControllerElement*)
+        {
+            const juce::SharedResourcePointer<MacControllers> keepAlive;
+            notify (port);
+        };
+
+        notify (port);
+    }
+
+    void remove (GCController* c)
+    {
+        const auto port = findPort (c);
+        if (c == nil || port < 0)
+            return;
+
+        unpin (port);
+        notify (port);
+    }
+
+    void unpin (int port)
+    {
+        GCController* c = getController (port);
+        if (c == nil)
+            return;
+
+        c.extendedGamepad.valueChangedHandler = nil;
+        pinned[(size_t) port] = nil;
+        CFRelease ((__bridge CFTypeRef) c);
+    }
+
+    void notify (int port)
+    {
+        listeners.call ([port] (Listener& l) { l.controllerChanged (port); });
+    }
+
+    std::array<id, (size_t) GameControllerManager::maxControllers> pinned {};
+    juce::ListenerList<Listener> listeners;
+
+    id connectObserver    = nil;
+    id disconnectObserver = nil;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MacControllers)
+};
+
+//==============================================================================
+class GameControllerMacBackend : public GameControllerManager::Backend,
+                                 private MacControllers::Listener
+{
+public:
+    GameControllerMacBackend()
+    {
+        controllers->addListener (this);
+    }
+
+    ~GameControllerMacBackend() override
+    {
+        controllers->removeListener (this);
+    }
+
+    void getState (int port, GameControllerManager::State& s) override
     {
         @autoreleasepool
         {
-            updatePortMap();
-
-            if (port >= (int) pinned.size())
-            {
-                s.connected = false;
-                return;
-            }
-
-            GCController* controller = (__bridge GCController*) pinned[(size_t) port];
+            GCController* controller = controllers->getController (port);
             if (controller == nil)
             {
                 s.connected = false;
@@ -102,55 +214,13 @@ public:
     }
 
 private:
-    void updatePortMap()
+    void controllerChanged (int port) override
     {
-        NSArray<GCController*>* current = [GCController controllers];
-
-        const size_t maxPorts = (size_t) GameControllerManager::maxControllers;
-        pinned.resize (maxPorts, nil);
-
-        // Drop pins that are no longer in [GCController controllers].
-        for (size_t i = 0; i < pinned.size(); ++i)
-        {
-            if (pinned[i] == nil)
-                continue;
-
-            bool stillPresent = false;
-            for (GCController* c in current)
-                if ((__bridge id) c == pinned[i])
-                    { stillPresent = true; break; }
-
-            if (! stillPresent)
-            {
-                CFRelease ((__bridge CFTypeRef) pinned[i]);
-                pinned[i] = nil;
-            }
-        }
-
-        // Add new controllers to the first free port.
-        for (GCController* c in current)
-        {
-            bool alreadyPinned = false;
-            for (id p : pinned)
-                if ((__bridge id) c == p)
-                    { alreadyPinned = true; break; }
-
-            if (alreadyPinned)
-                continue;
-
-            for (size_t i = 0; i < pinned.size(); ++i)
-            {
-                if (pinned[i] == nil)
-                {
-                    pinned[i] = c;
-                    CFRetain ((__bridge CFTypeRef) c);
-                    break;
-                }
-            }
-        }
+        if (onStateChanged)
+            onStateChanged (port);
     }
 
-    std::vector<id> pinned;
+    juce::SharedResourcePointer<MacControllers> controllers;
 };
 
 std::unique_ptr<GameControllerManager::Backend> createGameControllerBackend()

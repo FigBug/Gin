@@ -22,17 +22,10 @@ namespace
     }
 }
 
-class XInputBackend : public GameControllerManager::Backend
+struct XInput
 {
-public:
-    void poll (int port, GameControllerManager::PollState& s) override
+    static void getState (int port, GameControllerManager::State& s)
     {
-        if (port >= xinputMaxPorts)
-        {
-            s.connected = false;
-            return;
-        }
-
         XINPUT_STATE st {};
         const DWORD result = XInputGetState ((DWORD) port, &st);
 
@@ -109,42 +102,38 @@ public:
 };
 
 //==============================================================================
-/** XInput has the first ports, the other joysticks have the rest. */
+/** XInput has the first ports, the other joysticks have the rest.
+
+    XInput has no events, but Raw Input reports its controllers too, and that tells
+    when to ask. Asking a port without a controller takes much longer than
+    asking one with it, so that only happens when there's a new one.
+*/
 class WindowsBackend : public GameControllerManager::Backend,
                        private RawInputJoysticks::Listener
 {
 public:
     static_assert (xinputMaxPorts + RawInputJoysticks::maxJoysticks == GameControllerManager::maxControllers);
 
+    WindowsBackend()
+    {
+        joysticks->addListener (this);
+    }
+
     ~WindowsBackend() override
     {
-        setIncludeJoysticks (false);
+        joysticks->removeListener (this);
     }
 
-    void poll (int port, GameControllerManager::PollState& s) override
+    void getState (int port, GameControllerManager::State& s) override
     {
         if (port < xinputMaxPorts)
-            xinput.poll (port, s);
-        else if (joysticks.has_value())
-            s = (*joysticks)->getState (port - xinputMaxPorts);
-        else
-            s.connected = false;
-    }
-
-    void setIncludeJoysticks (bool shouldInclude) override
-    {
-        if (shouldInclude == joysticks.has_value())
-            return;
-
-        if (shouldInclude)
         {
-            joysticks.emplace();
-            (*joysticks)->addListener (this);
+            XInput::getState (port, s);
+            isXInputPortUsed[(size_t) port] = s.connected;
         }
         else
         {
-            (*joysticks)->removeListener (this);
-            joysticks.reset();
+            s = joysticks->getState (port - xinputMaxPorts);
         }
     }
 
@@ -155,8 +144,22 @@ private:
             onStateChanged (xinputMaxPorts + index);
     }
 
-    XInputBackend xinput;
-    std::optional<juce::SharedResourcePointer<RawInputJoysticks>> joysticks;
+    void xinputChanged (bool areOthers) override
+    {
+        // A new one can be there a bit earlier than XInput knows about it
+        const auto numUsed  = std::count (isXInputPortUsed.begin(), isXInputPortUsed.end(), true);
+        const auto checkAll = areOthers || numUsed < joysticks->getNumXInputControllers();
+
+        // A listener may change them
+        const auto wasUsed = isXInputPortUsed;
+
+        for (int port = 0; port < xinputMaxPorts; ++port)
+            if ((checkAll || wasUsed[(size_t) port]) && onStateChanged)
+                onStateChanged (port);
+    }
+
+    std::array<bool, (size_t) xinputMaxPorts> isXInputPortUsed {};
+    juce::SharedResourcePointer<RawInputJoysticks> joysticks;
 };
 
 std::unique_ptr<GameControllerManager::Backend> createGameControllerBackend()

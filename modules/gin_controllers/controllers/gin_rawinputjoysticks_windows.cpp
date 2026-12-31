@@ -10,7 +10,8 @@
 
 #pragma comment (lib, "hid.lib")
 
-/** Joysticks and gamepads that don't use XInput, read through Raw Input.
+/** Joysticks and gamepads that don't use XInput, read through Raw Input. For the
+    others it only tells when there's something new.
 
     Windows sends the raw input of these devices to one window per process, so
     everybody shares this one through a SharedResourcePointer. Message thread only.
@@ -28,6 +29,10 @@ public:
         /** Called for every report that changes something, and when a joystick
             is plugged in or out. */
         virtual void joystickChanged (int index) = 0;
+
+        /** One of the XInput controllers has sent something, or they are other
+            ones than before. */
+        virtual void xinputChanged (bool areOthers) = 0;
     };
 
     RawInputJoysticks()
@@ -62,7 +67,9 @@ public:
         UnregisterClassW (className.toWideCharPointer(), (HINSTANCE) juce::Process::getCurrentModuleInstanceHandle());
     }
 
-    const GameControllerManager::PollState& getState (int index) const    { return joysticks[(size_t) index].state; }
+    const GameControllerManager::State& getState (int index) const    { return joysticks[(size_t) index].state; }
+
+    int getNumXInputControllers() const    { return (int) xinputControllers.size(); }
 
     void addListener    (Listener* l)  { listeners.add (l); }
     void removeListener (Listener* l)  { listeners.remove (l); }
@@ -88,7 +95,7 @@ private:
         std::vector<USAGE>    pressedButtons;
         bool                  isPlayStation = false;
 
-        GameControllerManager::PollState state;
+        GameControllerManager::State state;
 
         PHIDP_PREPARSED_DATA getPreparsedData() const    { return (PHIDP_PREPARSED_DATA) preparsedData.get(); }
     };
@@ -186,9 +193,17 @@ private:
 
         const auto path = getPath (device);
 
-        // That's how Windows marks devices XInput takes care of
-        if (path.isEmpty() || path.containsIgnoreCase ("IG_"))
+        if (path.isEmpty())
             return nullptr;
+
+        // That's how Windows marks devices XInput takes care of
+        if (path.containsIgnoreCase ("IG_"))
+        {
+            if (! isXInputController (device))
+                xinputControllers.push_back (device);
+
+            return nullptr;
+        }
 
         auto* j = findFreeSlot (path);
         if (j == nullptr)
@@ -417,6 +432,16 @@ private:
         listeners.call ([index] (Listener& l) { l.joystickChanged (index); });
     }
 
+    void notifyXInput (bool areOthers)
+    {
+        listeners.call ([areOthers] (Listener& l) { l.xinputChanged (areOthers); });
+    }
+
+    bool isXInputController (HANDLE device) const
+    {
+        return std::find (xinputControllers.begin(), xinputControllers.end(), device) != xinputControllers.end();
+    }
+
     Joystick* findJoystick (HANDLE device)
     {
         for (auto& j : joysticks)
@@ -431,7 +456,18 @@ private:
         // A listener may be the last one who uses this
         const juce::SharedResourcePointer<RawInputJoysticks> keepAlive;
 
-        UINT size = 0;
+        RAWINPUTHEADER header {};
+        UINT size = sizeof (header);
+        if (GetRawInputData (input, RID_HEADER, &header, &size, sizeof (RAWINPUTHEADER)) == (UINT) -1)
+            return;
+
+        if (isXInputController (header.hDevice))
+        {
+            notifyXInput (false);
+            return;
+        }
+
+        size = 0;
         GetRawInputData (input, RID_INPUT, nullptr, &size, sizeof (RAWINPUTHEADER));
 
         // It has to be aligned like a RAWINPUT
@@ -470,9 +506,18 @@ private:
 
         if (change == GIDC_ARRIVAL)
         {
-            if (findJoystick (device) == nullptr)
-                if (auto* j = addDevice (device))
-                    notify (*j);
+            if (findJoystick (device) != nullptr || isXInputController (device))
+                return;
+
+            if (auto* j = addDevice (device))
+                notify (*j);
+            else if (isXInputController (device))
+                notifyXInput (true);
+        }
+        else if (isXInputController (device))
+        {
+            xinputControllers.erase (std::find (xinputControllers.begin(), xinputControllers.end(), device));
+            notifyXInput (true);
         }
         else if (auto* j = findJoystick (device))
         {
@@ -499,6 +544,7 @@ private:
     HWND         window = nullptr;
 
     std::array<Joystick, (size_t) maxJoysticks> joysticks;
+    std::vector<HANDLE>                         xinputControllers;
     juce::ListenerList<Listener>                listeners;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (RawInputJoysticks)

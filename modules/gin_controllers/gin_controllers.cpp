@@ -38,6 +38,7 @@
 #elif JUCE_LINUX || JUCE_BSD
  #include <fcntl.h>
  #include <unistd.h>
+ #include <sys/inotify.h>
  #include <sys/ioctl.h>
  #include <linux/joystick.h>
  #include <errno.h>
@@ -61,7 +62,7 @@ namespace gin
  class NullGameControllerBackend : public GameControllerManager::Backend
  {
  public:
-     void poll (int, GameControllerManager::PollState& s) override { s.connected = false; }
+     void getState (int, GameControllerManager::State& s) override { s.connected = false; }
  };
 
  std::unique_ptr<GameControllerManager::Backend> createGameControllerBackend()

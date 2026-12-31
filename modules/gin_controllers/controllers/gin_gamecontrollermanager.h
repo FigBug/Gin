@@ -34,11 +34,15 @@
             gin::GameControllerManager controllers;
         };
 
-    The manager polls platform backends on a timer (default 60 Hz) and diffs
-    state against the previous frame to emit listener callbacks. Polling rate
-    can be changed with setPollIntervalHz().
+    There is no polling: the system reports every change, and listeners get it
+    right away. Controllers that are already plugged in are reported shortly after
+    the manager is created.
+
+    All joysticks and gamepads the system knows are included. On Windows the ones
+    with XInput use the first four ports and all others the rest. For joysticks
+    with only one stick it's also the d-pad, and the first button is faceDown.
 */
-class GameControllerManager : private juce::Timer
+class GameControllerManager : private juce::AsyncUpdater
 {
 public:
     GameControllerManager();
@@ -61,23 +65,6 @@ public:
         button press (Button::leftTrigger / Button::rightTrigger). Default 0.5. */
     void setTriggerThreshold (float threshold) noexcept   { triggerThreshold = threshold; }
 
-    /** Sets the poll rate. Range is clamped to 10..240 Hz. Default 60. */
-    void setPollIntervalHz (int hz);
-
-    /** Also report joysticks and gamepads that don't support XInput, for example
-        classic digital joysticks and adapters. Off by default, because flight
-        sticks, wheels and pedals show up as well.
-
-        They use the ports from 4 up and don't wait for the next poll, listeners
-        get every change right away. A stick is also the d-pad if there's no
-        other one, and the first button is faceDown.
-
-        This is for Windows. On Linux they are always there, on macOS this does
-        nothing. Windows sends their input to one window per process, so in a
-        plugin host only one plugin gets it.
-    */
-    void setIncludeJoysticks (bool shouldInclude);
-
     //==========================================================================
     class Listener
     {
@@ -96,7 +83,7 @@ public:
 
     //==========================================================================
     /** Snapshot of a single controller's state, written by a Backend. */
-    struct PollState
+    struct State
     {
         bool         connected = false;
         juce::String name;
@@ -110,16 +97,17 @@ public:
     {
     public:
         virtual ~Backend() = default;
-        virtual void poll (int port, PollState& out) = 0;
 
-        virtual void setIncludeJoysticks (bool) {}
+        /** Fills in the current state of a port. */
+        virtual void getState (int port, State& out) = 0;
 
-        /** For backends that know about a change before the next poll. */
+        /** To be called on the message thread for every change, and when a
+            controller is plugged in or out. */
         std::function<void (int port)> onStateChanged;
     };
 
 private:
-    void timerCallback() override;
+    void handleAsyncUpdate() override;
     void updateController (int port);
 
     std::unique_ptr<Backend> backend;
