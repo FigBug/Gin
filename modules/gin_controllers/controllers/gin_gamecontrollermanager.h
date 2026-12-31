@@ -64,6 +64,20 @@ public:
     /** Sets the poll rate. Range is clamped to 10..240 Hz. Default 60. */
     void setPollIntervalHz (int hz);
 
+    /** Also report joysticks and gamepads that don't support XInput, for example
+        classic digital joysticks and adapters. Off by default, because flight
+        sticks, wheels and pedals show up as well.
+
+        They use the ports from 4 up and don't wait for the next poll, listeners
+        get every change right away. A stick is also the d-pad if there's no
+        other one, and the first button is faceDown.
+
+        This is for Windows. On Linux they are always there, on macOS this does
+        nothing. Windows sends their input to one window per process, so in a
+        plugin host only one plugin gets it.
+    */
+    void setIncludeJoysticks (bool shouldInclude);
+
     //==========================================================================
     class Listener
     {
@@ -97,10 +111,16 @@ public:
     public:
         virtual ~Backend() = default;
         virtual void poll (int port, PollState& out) = 0;
+
+        virtual void setIncludeJoysticks (bool) {}
+
+        /** For backends that know about a change before the next poll. */
+        std::function<void (int port)> onStateChanged;
     };
 
 private:
     void timerCallback() override;
+    void updateController (int port);
 
     std::unique_ptr<Backend> backend;
 

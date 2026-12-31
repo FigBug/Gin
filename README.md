@@ -60,7 +60,7 @@ Gin is organized into focused modules that can be included independently:
 |--------|-------------|
 | **gin** | Core utilities, file system watching, download manager, math utilities |
 | **gin_3d** | Basic wireframe 3D rendering engine |
-| **gin_controllers** | Cross-platform game controller support (XInput / GameController / joydev) |
+| **gin_controllers** | Cross-platform game controller support (XInput / Raw Input / GameController / joydev) |
 | **gin_dsp** | Audio DSP components: oscillators, filters, effects, modulation |
 | **gin_graphics** | Image processing, effects, metadata, BMP format support |
 | **gin_gui** | UI components, property editors, layout system, OpenStreetMap integration |
@@ -110,7 +110,7 @@ Gin is organized into focused modules that can be included independently:
 ### Game Controllers (gin_controllers)
 - **GameControllerManager** - Cross-platform manager polling up to 8 controllers
 - **GameController** - Unified button and axis state with listener callbacks
-- **Platform backends** - XInput on Windows, GameController framework on macOS, joydev on Linux
+- **Platform backends** - XInput and Raw Input on Windows, GameController framework on macOS, joydev on Linux
 
 ### Plugin Utilities (gin_plugin)
 - **Processor** - Extended audio processor with parameter management

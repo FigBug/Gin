@@ -108,7 +108,58 @@ public:
     }
 };
 
+//==============================================================================
+/** XInput has the first ports, the other joysticks have the rest. */
+class WindowsBackend : public GameControllerManager::Backend,
+                       private RawInputJoysticks::Listener
+{
+public:
+    static_assert (xinputMaxPorts + RawInputJoysticks::maxJoysticks == GameControllerManager::maxControllers);
+
+    ~WindowsBackend() override
+    {
+        setIncludeJoysticks (false);
+    }
+
+    void poll (int port, GameControllerManager::PollState& s) override
+    {
+        if (port < xinputMaxPorts)
+            xinput.poll (port, s);
+        else if (joysticks.has_value())
+            s = (*joysticks)->getState (port - xinputMaxPorts);
+        else
+            s.connected = false;
+    }
+
+    void setIncludeJoysticks (bool shouldInclude) override
+    {
+        if (shouldInclude == joysticks.has_value())
+            return;
+
+        if (shouldInclude)
+        {
+            joysticks.emplace();
+            (*joysticks)->addListener (this);
+        }
+        else
+        {
+            (*joysticks)->removeListener (this);
+            joysticks.reset();
+        }
+    }
+
+private:
+    void joystickChanged (int index) override
+    {
+        if (onStateChanged)
+            onStateChanged (xinputMaxPorts + index);
+    }
+
+    XInputBackend xinput;
+    std::optional<juce::SharedResourcePointer<RawInputJoysticks>> joysticks;
+};
+
 std::unique_ptr<GameControllerManager::Backend> createGameControllerBackend()
 {
-    return std::make_unique<XInputBackend>();
+    return std::make_unique<WindowsBackend>();
 }

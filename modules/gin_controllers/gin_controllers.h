@@ -19,14 +19,14 @@
   vendor:               Roland Rabien
   version:              1.0.0
   name:                 Gin Game Controllers
-  description:          Cross-platform game controller support (XInput / GameController / joydev)
+  description:          Cross-platform game controller support (XInput / Raw Input / GameController / joydev)
   website:              www.rabiensoftware.com
   license:              BSD
   minimumCppStandard:   20
 
   dependencies:         juce_core juce_events gin
   OSXFrameworks:        GameController
-  windowsLibs:          xinput
+  windowsLibs:          xinput hid
 
  END_JUCE_MODULE_DECLARATION
 
@@ -50,6 +50,9 @@
 
 #include <array>
 #include <cstring>
+#include <functional>
+#include <optional>
+#include <vector>
 
 namespace gin
 {

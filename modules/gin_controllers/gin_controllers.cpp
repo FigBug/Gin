@@ -32,6 +32,9 @@
 #if JUCE_WINDOWS
  #include <windows.h>
  #include <Xinput.h>
+ #include <hidsdi.h>
+ #include <hidpi.h>
+ #include <hidusage.h>
 #elif JUCE_LINUX || JUCE_BSD
  #include <fcntl.h>
  #include <unistd.h>
@@ -47,6 +50,7 @@ namespace gin
 #include "controllers/gin_gamecontrollermanager.cpp"
 
 #if JUCE_WINDOWS
+ #include "controllers/gin_rawinputjoysticks_windows.cpp"
  #include "controllers/gin_gamecontrollerbackend_windows.cpp"
 #elif JUCE_MAC
  #include "controllers/gin_gamecontrollerbackend_macos.mm"
